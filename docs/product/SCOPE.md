@@ -1,6 +1,6 @@
 # Scope and commercial plan — CoachPlan
 
-**Approved scope and budget.** Price: **₹32,500**. Scope changes need a written change request.
+**Proposed bounded pilot, pending client acceptance.** The original request remains in `internal-files/request.md`; this file records the recommended pilot boundary after the delivery review. Price: **₹32,500**. Scope changes need a written change request.
 
 ## Included pilot
 1. **F1:** Let the coach keep a food library: name, serving, and calories the coach entered.
@@ -11,7 +11,7 @@
 One business, one operator unless a requirement explicitly needs branch/staff/end-user roles; one production environment; only the connectors and limits stated above. Where SCOPE differs from the broad portfolio tagline, this bounded pilot governs the proposal.
 
 ## Explicitly excluded / later phase
-Meal-photo calorie estimates, clinical diet plans, diagnosis, autonomous medical coaching. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
+Meal-photo calorie estimates, clinical diet plans, diagnosis, autonomous medical coaching, WhatsApp delivery and public plan links. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification.
 
 ## Provisional development allocation
 | Work package | Amount |

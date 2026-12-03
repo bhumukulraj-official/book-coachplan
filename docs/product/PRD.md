@@ -1,38 +1,48 @@
 # Product requirements — CoachPlan
 
-Status: approved for build. Budget envelope: ₹32,500.
+Status: proposed for client confirmation. Budget envelope: ₹32,500. BRD, per-feature behavior and open decisions: `PILOT_SPEC.md`.
 
-## Business problem
-Coaches send each client's Indian meal plan and workout on WhatsApp, then lose track of it. The original business claims are supplied assumptions, not independently validated market statistics.
+## Business need and payer
+
+Coaches assemble weekly food and workout plans in spreadsheets and chat, and clients lose the current version. The buyer is one fitness coach or small coaching practice; the buyer pays the studio **₹32,500** and pays hosting directly. Today the coach manually adds calories, sends screenshots and asks whether meals were completed. The job is to keep a coach-entered food library, build a 7-day meal plan with calorie sums, add daily workouts and let the client mark meals done. The buyer can show a current shared week and adherence without claiming automated nutrition advice.
 
 ## Users and intended result
-- **Business owner/operator:** Fitness Influencer; approves settings, outputs and exceptions.
-- **End user/data subject:** the customer, member, applicant, signer or other affected person where the workflow requires one. Exact permissions and consent are confirmed at kickoff; no public signup by default.
+
+- **Coach/operator:** manages foods, plans, workouts, sharing and client access.
+- **Client:** views the shared current week and marks own meals done/undone; cannot edit foods, plan structure or workouts.
+- **Worker/service:** computes daily sums/current-week projections; cannot author plans or change logs without an allowed action.
+- **Anonymous/public:** no access. See `PILOT_SPEC.md` for the permission matrix.
 
 ## Pilot functional requirements
-1. **F1:** Let the coach keep a food library: name, serving, and calories the coach entered.
-2. **F2:** Build a 7-day meal plan by adding those foods. Daily calories are the sum.
-3. **F3:** Add a workout list per day: exercise, sets, and reps.
-4. **F4:** Show the client the current week and let them mark a meal done.
+
+1. **F1:** Let the coach keep a food library: name, serving and coach-entered calories.
+2. **F2:** Build a 7-day meal plan by adding those foods; daily calories are the approved sum.
+3. **F3:** Add a workout list per day: exercise, sets and reps.
+4. **F4:** Share the current week and let the client mark own meals done/undone with attributable logs.
 
 ## Main user journey
-The operator opens the seeded preview, completes one case on screen, checks the result, and confirms it in history. A failed save or export stays visible for retry. The preview calls no language, speech, vision, or image model.
+
+The coach creates foods, builds a seven-day plan and adds workouts. The coach shares the current week. The client views only that plan and marks meals done or undoes them. Plan edits create a version and follow the approved re-share rule. Calories remain sums of coach-entered values, not automated nutrition advice.
 
 Domain lifecycle proposal: `library_ready → plan_built → shared → logged`.
 
 ## Acceptance and success evidence
-- Demonstrate F1–F4 using client-approved synthetic fixtures and retain sanitized evidence in the handover checklist.
-- Validate one normal case, one invalid input, one permission failure and one provider failure before go-live. See TESTING_STRATEGY.md for feature-specific checks.
-- No unsupported claims of accuracy, legal/tax compliance, saved costs, revenue uplift or production performance. Agree numeric targets using a real representative pilot dataset before acceptance.
-- For asynchronous actions, show queued/failed/retry state rather than an incorrect success message. No silent data loss or duplicate external action on a retried input.
+
+- Demonstrate F1–F4 using the pass/fail cases in `../engineering/TESTING_STRATEGY.md`; retain sanitized evidence in the handover checklist.
+- Prove hand-calculated daily totals, rounding, zero-food days, week rollover, share/revoke, client log permissions and plan-version behavior.
+- Prove one client cannot read another client's plan/log and a client cannot edit foods, plans or workouts.
+- No meal-photo estimates, clinical diet, diagnosis or autonomous coaching claim. Agree numeric targets using representative coach/client fixtures before acceptance.
 
 ## Dependencies and launch constraints
-- Not medical advice. Calorie numbers are the values the coach typed.
-- No illness treatment or unsafe restriction.
-- There is no meal photo and no diagnosis.
+
+- The client supplies coach/client access, week start/time zone, serving/calorie precision and rounding, workout units, plan sharing and log-edit permissions (`PILOT_SPEC.md` §3).
+- One coach workspace, coach-entered foods, one 7-day plan per client/week and one production environment.
+- No meal-photo calorie estimates, clinical diet plans, diagnosis or autonomous medical coaching.
 
 ## Non-functional baseline
-Use HTTPS, server-side secrets, least-privileged operator access, input limits and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable primary screens where a web UI is included. Baseline workload is one business and the explicit limits above, not an unlimited multi-tenant SaaS. Availability, response-time and recovery SLAs are not sold at this price.
+
+Use HTTPS, server-side secrets, least-privileged coach/client access, input limits and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable client week screens. Baseline workload is one coach workspace, not a multi-tenant fitness platform. Availability, response-time and recovery SLAs are not sold at this price.
 
 ## Decisions required before build
-Confirm actual client, user roles, permission matrix, sample inputs, provider eligibility, allowed data processing region, consent/retention policy, expected volume and acceptance signatory. Confirm whether original claims deferred by SCOPE.md need a separately priced phase.
+
+See `PILOT_SPEC.md` §3. CP-01 through CP-07 are unresolved build/acceptance blockers; CP-08 is a commercial gate.
