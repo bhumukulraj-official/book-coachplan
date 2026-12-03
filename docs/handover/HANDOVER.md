@@ -1,6 +1,6 @@
 # Handover — CoachPlan
 
-**Handover checklist. No delivery, payment, source transfer or client acceptance has occurred.** Budget: ₹24,000 provisional, not proof of paid work.
+**Handover checklist. No delivery, payment, source transfer or client acceptance has occurred.** Budget: ₹32,500 provisional, not proof of paid work.
 
 ## Deliverable register
 | Item | Current status | Evidence required |

@@ -1,6 +1,6 @@
 # Product requirements — CoachPlan
 
-Status: approved for build. Budget envelope: ₹24,000.
+Status: approved for build. Budget envelope: ₹32,500.
 
 ## Business problem
 Coaches send each client's Indian meal plan and workout on WhatsApp, then lose track of it. The original business claims are supplied assumptions, not independently validated market statistics.

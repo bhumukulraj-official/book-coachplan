@@ -23,8 +23,8 @@ A coach builds a week from a food library and a workout list. Calories are sums 
 - **F4:** Show the client the current week and let them mark a meal done.
 
 ## Budget the request would carry
-- Proposed: ₹24,000
-- Same amount in paise for `POST /requests`: 2400000
+- Proposed: ₹32,500
+- Same amount in paise for `POST /requests`: 3250000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set

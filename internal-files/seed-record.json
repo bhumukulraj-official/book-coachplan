@@ -20,10 +20,10 @@
     "category": "webDevelopment",
     "currency": "INR",
     "budget": {
-      "proposedRupees": 24000,
-      "proposedPaise": 2400000,
-      "minPaise": 2400000,
-      "maxPaise": 2400000,
+      "proposedRupees": 32500,
+      "proposedPaise": 3250000,
+      "minPaise": 3250000,
+      "maxPaise": 3250000,
       "flexible": false
     },
     "requirements": [
@@ -39,46 +39,46 @@
     "currency": "INR",
     "taxPercentage": null,
     "taxNote": "Tax treatment is unconfirmed. Hosting, domains, messaging, API fees and payment transaction fees are excluded and paid by the client.",
-    "totalRupees": 24000,
-    "totalPaise": 2400000,
+    "totalRupees": 32500,
+    "totalPaise": 3250000,
     "pilotLabel": "bounded pilot MVP",
     "lineItems": [
       {
         "description": "Brief, prototype and provider feasibility",
         "quantity": 1,
-        "unitPriceRupees": 4800,
-        "unitPricePaise": 480000
+        "unitPriceRupees": 6500,
+        "unitPricePaise": 650000
       },
       {
         "description": "Implement the approved pilot workflow",
         "quantity": 1,
-        "unitPriceRupees": 13200,
-        "unitPricePaise": 1320000
+        "unitPriceRupees": 17875,
+        "unitPricePaise": 1787500
       },
       {
         "description": "Acceptance tests and defect corrections",
         "quantity": 1,
-        "unitPriceRupees": 3600,
-        "unitPricePaise": 360000
+        "unitPriceRupees": 4875,
+        "unitPricePaise": 487500
       },
       {
         "description": "Deployment instructions and handover",
         "quantity": 1,
-        "unitPriceRupees": 2400,
-        "unitPricePaise": 240000
+        "unitPriceRupees": 3250,
+        "unitPricePaise": 325000
       }
     ],
     "schedule": {
       "label": "50/50",
       "advance": {
         "when": "accepted quote/agreement",
-        "rupees": 12000,
-        "paise": 1200000
+        "rupees": 16250,
+        "paise": 1625000
       },
       "final": {
         "when": "agreed final review gate",
-        "rupees": 12000,
-        "paise": 1200000
+        "rupees": 16250,
+        "paise": 1625000
       }
     },
     "revisionsIncluded": null,
