@@ -1,0 +1,129 @@
+{
+  "repoName": "book-coachplan",
+  "lane": "book",
+  "productName": "CoachPlan",
+  "displayTitle": "CoachPlan - Coach Meal and Workout Planner",
+  "sourceFolder": "nestlancer-documentation/projects/40-fitcoach-ai",
+  "stage": "planning",
+  "seedStatus": "not_seeded",
+  "notes": [
+    "Copied from the planning pack. No quote has been issued, no payment has been received, and no delivery has been accepted.",
+    "Request budget on the studio API is paise. Quote line items are rupees. Payment amounts are paise.",
+    "Assign a real Nestlancer client account before writing seed JSON. Do not mark this project completed in seed until handover evidence exists."
+  ],
+  "request": {
+    "title": "CoachPlan - Coach Meal and Workout Planner",
+    "description": "Coaches send each client's Indian meal plan and workout on WhatsApp, then lose track of it. The original business claims are supplied assumptions, not independently validated market statistics.",
+    "buildConcept": "A coach builds a week from a food library and a workout list. Calories are sums of numbers the coach entered.",
+    "intendedBuyer": "Fitness Influencer",
+    "clientAccount": null,
+    "category": "webDevelopment",
+    "currency": "INR",
+    "budget": {
+      "proposedRupees": 24000,
+      "proposedPaise": 2400000,
+      "minPaise": 2400000,
+      "maxPaise": 2400000,
+      "flexible": false
+    },
+    "requirements": [
+      "F1: Let the coach keep a food library: name, serving, and calories the coach entered.",
+      "F2: Build a 7-day meal plan by adding those foods. Daily calories are the sum.",
+      "F3: Add a workout list per day: exercise, sets, and reps.",
+      "F4: Show the client the current week and let them mark a meal done."
+    ],
+    "timeline": null
+  },
+  "quote": {
+    "status": "not_issued",
+    "currency": "INR",
+    "taxPercentage": null,
+    "taxNote": "Tax treatment is unconfirmed. Hosting, domains, messaging, API fees and payment transaction fees are excluded and paid by the client.",
+    "totalRupees": 24000,
+    "totalPaise": 2400000,
+    "pilotLabel": "bounded pilot MVP",
+    "lineItems": [
+      {
+        "description": "Brief, prototype and provider feasibility",
+        "quantity": 1,
+        "unitPriceRupees": 4800,
+        "unitPricePaise": 480000
+      },
+      {
+        "description": "Implement the approved pilot workflow",
+        "quantity": 1,
+        "unitPriceRupees": 13200,
+        "unitPricePaise": 1320000
+      },
+      {
+        "description": "Acceptance tests and defect corrections",
+        "quantity": 1,
+        "unitPriceRupees": 3600,
+        "unitPricePaise": 360000
+      },
+      {
+        "description": "Deployment instructions and handover",
+        "quantity": 1,
+        "unitPriceRupees": 2400,
+        "unitPricePaise": 240000
+      }
+    ],
+    "schedule": {
+      "label": "50/50",
+      "advance": {
+        "when": "accepted quote/agreement",
+        "rupees": 12000,
+        "paise": 1200000
+      },
+      "final": {
+        "when": "agreed final review gate",
+        "rupees": 12000,
+        "paise": 1200000
+      }
+    },
+    "revisionsIncluded": null,
+    "requiresContract": null,
+    "validUntil": null,
+    "excludedScope": "Meal-photo calorie estimates, clinical diet plans, diagnosis, autonomous medical coaching. Also excluded: native mobile apps, enterprise multi-tenancy unless explicitly scoped, data migration, 24/7 support, custom hardware, penetration-test certification and full legal/tax compliance certification."
+  },
+  "delivery": {
+    "status": "not_started",
+    "truthfulDescription": "proposed CoachPlan pilot for Fitness Influencer",
+    "gates": [
+      {
+        "id": "M1",
+        "name": "M1 — scope feasibility",
+        "evidence": "F1 inputs, sample data, access/permissions and provider sandbox success",
+        "clientApproval": "Owner approves bounded scope and baseline fixtures",
+        "status": "pending"
+      },
+      {
+        "id": "M2",
+        "name": "M2 — reviewable pilot",
+        "evidence": "Demonstrate F1–F4 and failure handling on staging",
+        "clientApproval": "Owner reviews artifacts and requests in-scope corrections",
+        "status": "pending"
+      },
+      {
+        "id": "M3",
+        "name": "M3 — handover",
+        "evidence": "Acceptance tests, repository/export, deployment instructions and restore evidence",
+        "clientApproval": "Named signatory records final acceptance",
+        "status": "pending"
+      }
+    ],
+    "goNoGo": [
+      "Not medical advice. Calorie numbers are the values the coach typed.",
+      "No illness treatment or unsafe restriction.",
+      "There is no meal photo and no diagnosis."
+    ],
+    "repositoryUrl": null,
+    "deploymentUrl": null,
+    "acceptance": {
+      "signatory": null,
+      "date": null
+    },
+    "paymentsReceived": [],
+    "finalDelivery": null
+  }
+}
