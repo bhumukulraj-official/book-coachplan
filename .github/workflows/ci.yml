@@ -1,0 +1,61 @@
+name: Quality checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: coachplan_test
+          POSTGRES_PASSWORD: synthetic_test_only
+          POSTGRES_DB: coachplan_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U coachplan_test -d coachplan_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://coachplan_test:synthetic_test_only@127.0.0.1:5432/coachplan_test
+      TEST_DATABASE_URL: postgresql://coachplan_test:synthetic_test_only@127.0.0.1:5432/coachplan_test
+      APP_ORIGIN: http://127.0.0.1:3000
+      TEST_APP_ORIGIN: http://127.0.0.1:3000
+      SESSION_SECRET: synthetic-ci-secret-with-at-least-thirty-two-characters
+      ALLOW_SYNTHETIC_TESTS: "yes"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.22.3"
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run db:migrate
+      - run: npm run db:migrate # replay verifies migration history without reapplying
+      - run: npm run test:database
+      - run: npm run build
+      # Separate server processes keep the auth rate limiter enabled while isolating fixtures.
+      - name: Integration journey
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 0.0.0.0 > /tmp/coachplan-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/login > /dev/null
+          npm run test:integration
+      - name: Password setup journey
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 0.0.0.0 > /tmp/coachplan-password-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/login > /dev/null
+          npm run test:password
+      - run: npm audit

@@ -8,17 +8,17 @@ Companion files created by the build: `_state/SPEC-LOCK.md` (written by `10`), `
 
 | Prompt | Stage | Status | Notes / commit |
 |---|---|---|---|
-| `10-discovery-spec-lock.md` | Start | NOT STARTED | |
-| `11-plan.md` | Start | NOT STARTED | |
-| `12-scaffold.md` | Start | NOT STARTED | |
-| `13-ci-guardrails.md` | Start | NOT STARTED | |
-| `14-data-model.md` | Start | NOT STARTED | |
-| `15-auth-permissions.md` | Start | NOT STARTED | |
-| `16-cross-cutting-foundations.md` | Start | NOT STARTED | must finish before any `20+` |
-| `20-feature-F1.md` | Build | NOT STARTED | record golden-example file paths here |
-| `21-feature-F2.md` | Build | NOT STARTED | |
-| `22-feature-F3.md` | Build | NOT STARTED | |
-| `23-feature-F4.md` | Build | NOT STARTED | |
+| `10-discovery-spec-lock.md` | Start | IN PROGRESS | Defaults recorded; minors verification details and acceptance signatory still open. |
+| `11-plan.md` | Start | IN PROGRESS | Stack and implementation sequence approved; plan recorded. |
+| `12-scaffold.md` | Start | IN PROGRESS | Scaffold and smoke tests added; ESLint 9 is deprecated, and E2E and database are not configured. |
+| `13-ci-guardrails.md` | Start | IN PROGRESS | Basic CI added; guard scripts, secret scanning and human branch protection remain. |
+| `14-data-model.md` | Start | IN PROGRESS | PostgreSQL migrations, checksums, snapshot/log/food-reference constraints and synthetic seed added; existing data audit and rollback need review. |
+| `15-auth-permissions.md` | Start | IN PROGRESS | Better Auth, Argon2id, scoped actions and forced client setup password change added; password-change abuse protection and full security matrix pending. |
+| `16-cross-cutting-foundations.md` | Start | IN PROGRESS | Basic configuration, audit, health and selected mutation idempotency exist; security and retention foundations remain incomplete. |
+| `20-feature-F1.md` | Build | IN PROGRESS | Coach food create/edit/deactivate and unreferenced delete implemented; full acceptance and human golden-example review pending. |
+| `21-feature-F2.md` | Build | IN PROGRESS | Seven-day snapshots and exact daily sums implemented; broader tests pending. |
+| `22-feature-F3.md` | Build | IN PROGRESS | Add/edit/remove workouts implemented; full acceptance pending. |
+| `23-feature-F4.md` | Build | IN PROGRESS | Share/revoke, client logging and notes implemented; full acceptance and audit coverage pending. |
 | `33-files-and-storage.md` | Build | NOT STARTED | skip unless GAP-07 is `CLOSED` with an approved export |
 | `38-ui-states-and-a11y.md` | Build | NOT STARTED | |
 | `39-privacy-consent-retention.md` | Build | NOT STARTED | |
@@ -26,7 +26,7 @@ Companion files created by the build: `_state/SPEC-LOCK.md` (written by `10`), `
 | `51-integration-tests.md` | Test | NOT STARTED | |
 | `52-e2e-acceptance.md` | Test | NOT STARTED | |
 | `53-negative-security-privacy-tests.md` | Test | NOT STARTED | fresh chat |
-| `54-concurrency-idempotency-resilience.md` | Test | NOT STARTED | |
+| `54-concurrency-idempotency-resilience.md` | Test | IN PROGRESS | Partial concurrent replay and rollback tests; full races and ten-run suite pending. |
 | `55-test-evidence-register.md` | Test | NOT STARTED | |
 | `56-accessibility-and-responsive-checks.md` | Test | NOT STARTED | |
 | `57-performance-smoke.md` | Test | NOT STARTED | |
@@ -78,4 +78,5 @@ Companion files created by the build: `_state/SPEC-LOCK.md` (written by `10`), `
 
 ## Decisions and deviations
 
-(none yet — add: date, ID, what changed, who approved, ADR link if any)
+- 2026-12-06: User approved parameterized PostgreSQL through `pg` instead of Prisma because the Prisma schema-engine host is inaccessible. Formal ADR and independent review remain pending.
+- 2026-12-06: Stages 20–23 were started before stage 16 was complete; this deviates from the prompt order. The result is a synthetic-only prototype, not a release candidate.
