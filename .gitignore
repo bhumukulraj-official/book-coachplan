@@ -19,3 +19,7 @@ coverage/
 # Local tooling
 .cache/
 tmp/
+.next/
+*.tsbuildinfo
+playwright-report/
+test-results/
